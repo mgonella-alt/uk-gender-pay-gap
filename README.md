@@ -12,7 +12,9 @@
 
 ## My approach
 
-I wanted a project where Excel does the real work, so the workbook calculates its results from the cleaned reports with live formulas. Claude helped build the workbook and publish it, and 327 of its figures were checked against a separate Python calculation. What I’d point to first is the trend: the headline gap looks flat, but it did narrow at the employers that reported every year.
+I wanted a project where Excel does the real work, so the workbook calculates its results from the cleaned reports with live formulas. 327 of its figures were checked against a separate Python calculation. What I’d point to first is the trend: the headline gap looks flat, but it did narrow at the employers that reported every year.
+
+*Built with AI assistance (Claude). Figures checked against the source data.*
 
 ## At a glance
 
