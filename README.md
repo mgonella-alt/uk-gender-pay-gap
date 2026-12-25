@@ -10,6 +10,10 @@
 
 *The Excel dashboard. Pick a year and a sector in the yellow cells and the headline figures and charts follow.*
 
+## My approach
+
+I wanted a project where Excel does the real work, so the workbook calculates its results from the cleaned reports with live formulas. Claude helped build the workbook and publish it, and 327 of its figures were checked against a separate Python calculation. What I’d point to first is the trend: the headline gap looks flat, but it did narrow at the employers that reported every year.
+
 ## At a glance
 
 | Typical (median) pay gap, 2021/22 | Employers where men are paid more | Women in the top-paid quarter | Public bodies' typical gap |
