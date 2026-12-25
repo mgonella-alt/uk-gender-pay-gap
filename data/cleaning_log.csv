@@ -1,0 +1,12 @@
+step,rows,note
+Rows in the source file,48711,TidyTuesday copy of the Gender Pay Gap Service download
+Removed: reports for 2022/23,125,Early filers only; the year was not finished when the data was downloaded
+Removed: second report for the same employer and year,4,Latest submission kept
+Removed: impossible median gap (above 100%),1,Shrewsbury Academies Trust 2017/18: 121.2%
+Blanked: impossible mean gap (above 100%),1,MILLWALL HOLDINGS PLC 2017/18: 159.0%; the row's other figures are kept
+Labelled 'Not classified': no industry (SIC) code,3627,Kept in every total
+Employers with SIC codes in more than one sector,3717,"Codes are listed in number order, not by importance; the first one sets the sector"
+Public body flag filled from the employer's other years,738,"Mostly 2020/21, when the shared October deadline hid the public/private split"
+Rows with no pay-quarter figures,392,Blank; left out of pay-quarter averages only
+Kept: median gap below -100%,16,"Possible in principle, though some look like errors; medians are barely affected"
+Rows in the cleaned table,48581,"12,738 employers, 5 reporting years"

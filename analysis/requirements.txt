@@ -1,0 +1,4 @@
+pandas>=2.0
+numpy
+xlsxwriter>=3.2
+openpyxl>=3.1
