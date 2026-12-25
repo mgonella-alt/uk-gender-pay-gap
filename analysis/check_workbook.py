@@ -2,11 +2,25 @@
 from pathlib import Path
 import sys
 from openpyxl import load_workbook
+from openpyxl.utils.cell import coordinate_to_tuple
+from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).parent))
 from clean import clean, YEARS, SIZES, SECTOR
 
+EMPTY = SimpleNamespace(value=None)
 d, _ = clean()
-wb = load_workbook(Path(__file__).resolve().parent.parent / "excel" / "uk-gender-pay-gap.xlsx", data_only=True, read_only=False)
+
+
+class Sheet:
+    """One sheet's values. Read-only mode skips the PivotTable's stored records, which openpyxl is very slow to load."""
+    def __init__(self, ws):
+        self.title, self.v = ws.title, {(c.row, c.column): c for r in ws.iter_rows() for c in r if c.value is not None}
+    def cell(self, r, c): return self.v.get((r, c), EMPTY)
+    def __getitem__(self, ref): return self.cell(*coordinate_to_tuple(ref))
+
+
+book = load_workbook(Path(__file__).resolve().parent.parent / "excel" / "uk-gender-pay-gap.xlsx", data_only=True, read_only=True)
+wb = {ws.title: Sheet(ws) for ws in book if ws.title != "Data"}
 a = wb["Analysis"]; n = 0
 def same(got, want, what, tol=6e-5):
     global n
@@ -32,9 +46,10 @@ assert rank == sorted(rank) and len({a.cell(E + 2 + i, 1).value for i in range(2
 g = d[d.year == "2021/22"]; hit = g.median_gap >= 20; s = wb["Scenario"]
 same(s["B10"].value, hit.sum(), "scenario employers")
 same(s["B13"].value, (g.median_gap.sum() - .5 * g.median_gap[hit].sum()) / len(g) / 100, "scenario average")
-errs = [(w.title, c.coordinate, c.value) for w in wb if w.title != "Data" for row in w.iter_rows() for c in row if isinstance(c.value, str) and c.value.startswith("#")]
+p = wb["Pivot"]; yrs = {p.cell(4, c).value: c for c in range(2, 7)}
+for r in range(5, 27):
+    for y, c in yrs.items():
+        same(p.cell(r, c).value, d[(d.year == y) & (d.sector == p.cell(r, 1).value)].median_gap.mean() / 100, f"pivot {y} {p.cell(r, 1).value}")
+errs = [(w.title, c.coordinate, c.value) for w in wb.values() for c in w.v.values() if isinstance(c.value, str) and c.value.startswith("#")]
 assert not errs, errs
 print(f"{n} workbook figures match pandas; no error cells")
-w = wb["Dashboard"]
-for r in w.iter_rows(min_row=4, max_row=8, values_only=True): print([v for v in r if v is not None])
-for r in s.iter_rows(min_row=9, max_row=15, max_col=2, values_only=True): print(r)

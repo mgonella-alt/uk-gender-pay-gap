@@ -1,5 +1,6 @@
-"""Build excel/uk-gender-pay-gap.xlsx: every figure outside the Data, Lookups and Notes sheets is a live Excel formula.
-Afterwards the workbook is recalculated and analysis/check_workbook.py compares it with pandas."""
+"""Build excel/uk-gender-pay-gap-rebuilt.xlsx: every figure outside the Data, Lookups and Notes sheets is a live Excel formula.
+The published uk-gender-pay-gap.xlsx is this file plus the Pivot sheet (PivotTable and slicers), added in Excel.
+analysis/check_workbook.py compares the published workbook with pandas."""
 from pathlib import Path
 import re, sys
 import numpy as np, pandas as pd, xlsxwriter
@@ -8,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from clean import clean, YEARS, SIZES, SECTOR, OFFICIAL, SMALL, QCOLS
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "excel" / "uk-gender-pay-gap.xlsx"
+OUT = ROOT / "excel" / "uk-gender-pay-gap-rebuilt.xlsx"
 NAVY, BLUE, ORANGE, GREEN, GREY, LIGHT, INK2 = "#16213A", "#257DE0", "#F47230", "#00B894", "#B9BEC7", "#F3F5F8", "#5F6670"
 DEMO = "TESCO STORES LIMITED"
 d, log = clean(write_log=True)
@@ -290,7 +291,7 @@ w.write_formula(r, 3, f"=C{r+1}/B{r+1}", F(num_format="0.0%", **TOT)); w.write_f
 w.conditional_format(19, 3, 18 + nsec, 3, {"type": "data_bar", "bar_color": "#F9A477", "bar_solid": True, "min_type": "num", "min_value": 0, "max_type": "num", "max_value": 1})
 
 # ---------------------------------------------------------------- Employer lookup (dynamic arrays; values cached from pandas until Excel recalculates)
-w = S["Employer lookup"]; w.set_column(0, 0, 46); w.set_column(1, 8, 15)
+w = S["Employer lookup"]; w.set_column(0, 0, 54); w.set_column(1, 8, 15)
 w.write(0, 0, "Employer lookup", H1)
 w.write(1, 0, "Needs Excel 2021 or Microsoft 365: these formulas use XLOOKUP, LET, FILTER, SORT, UNIQUE and SEQUENCE. The other sheets work in any recent version.", NOTE)
 w.write(3, 0, "Type an employer's name as it appears on the Data sheet", TXT); w.merge_range(3, 1, 3, 3, DEMO, INPUT)

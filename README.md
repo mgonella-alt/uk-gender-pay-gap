@@ -41,10 +41,15 @@ A gap of 9.7% means the middle woman earns about 90p an hour for every £1 the m
 | Analysis | Every figure behind the dashboard: by year, sector, size and pay quarter | `COUNTIFS`, `AVERAGEIFS`, `MEDIAN(IF())` array formulas (Excel has no MEDIANIFS), `SMALL` with a tie-break to rank sectors, colour scales, data bars |
 | Scenario | What if the widest gaps were cut? | Input cells with validation, `SUMIFS`, structured references |
 | Employer lookup | Type an employer's name to see its record against its sector | `XLOOKUP`, `LET`, `FILTER`, `SORT`, `UNIQUE`, `SEQUENCE` (Excel 2021 or Microsoft 365) |
+| Pivot | Average gap by sector and year | PivotTable with Year and Sector slicers |
 | Data | 48,581 cleaned reports, one row per employer and year | Excel Table (`tblPay`) |
 | Lookups, Notes | Sector names and lists; cleaning log and limits | |
 
-The analysis sheets hold formulas, not pasted results. [`analysis/check_workbook.py`](analysis/check_workbook.py) compares 217 of the calculated figures with a separate pandas calculation, and they all match.
+![PivotTable with slicers](images/excel_pivot.png)
+
+*The Pivot sheet in Excel. It shows averages, so its figures differ from the medians on the Dashboard: a PivotTable has no median option.*
+
+The analysis sheets hold formulas, not pasted results. [`analysis/check_workbook.py`](analysis/check_workbook.py) compares 327 of the calculated figures with a separate pandas calculation, and they all match.
 
 ## Data & method
 
@@ -80,15 +85,16 @@ images/                    screenshots and link preview
 ```bash
 pip install -r analysis/requirements.txt
 python analysis/clean.py            # cleaning steps and data/cleaning_log.csv
-python analysis/build_workbook.py   # rebuilds the Excel workbook (open it in Excel to calculate)
+python analysis/build_workbook.py   # rebuilds the workbook as excel/uk-gender-pay-gap-rebuilt.xlsx
+python analysis/check_workbook.py   # checks the published workbook against pandas
 python analysis/build.py            # rebuilds index.html
 ```
 
-`check_workbook.py` reads calculated values, so open and save the rebuilt workbook in Excel before running it.
+The published workbook is the rebuilt file plus the Pivot sheet, which was added in Excel.
 
 ## Tools
 
-Excel (formulas, tables, native charts) · Python (pandas, XlsxWriter, openpyxl) · Chart.js · PowerPoint · GitHub Pages
+Excel (formulas, tables, PivotTable and slicers, native charts) · Python (pandas, XlsxWriter, openpyxl) · Chart.js · PowerPoint · GitHub Pages
 
 ---
 Michael Gonella · Data Analytics Portfolio
